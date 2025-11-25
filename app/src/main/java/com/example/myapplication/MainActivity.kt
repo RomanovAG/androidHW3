@@ -3,8 +3,10 @@ package com.example.myapplication
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Bundle
+import android.view.WindowManager
 import android.widget.Button
 import android.widget.EditText
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.graphics.toColorInt
 import kotlin.random.Random
@@ -22,6 +24,11 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        window.setFlags(
+            WindowManager.LayoutParams.FLAG_SECURE,
+            WindowManager.LayoutParams.FLAG_SECURE
+        )
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         setContentView(R.layout.activity_main)
 
         colorEditText = findViewById(R.id.colorEditText)
@@ -58,10 +65,10 @@ class MainActivity : AppCompatActivity() {
         val colorStr = colorEditText.text.toString().trim()
         if (colorStr.isNotEmpty() && isValidColor(colorStr)) {
             intent.putExtra(COLOR, colorStr)
-        }
 
-        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
-        startActivity(intent)
+            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
+            startActivity(intent)
+        }
     }
 
     private fun genRandomColor() {
@@ -75,6 +82,7 @@ class MainActivity : AppCompatActivity() {
             colorStr.toColorInt()
             true
         } catch (e: IllegalArgumentException) {
+            Toast.makeText(this, "Bad color", Toast.LENGTH_SHORT).show()
             false
         }
     }
